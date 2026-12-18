@@ -3,21 +3,30 @@
   "version": "1.0.0",
   "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx watch src/server.ts",
+    "test": "tsx --test src/modules/risk/risk.service.test.ts src/utils/safeWebhookRequest.test.ts",
+    "test:integration": "tsx --test src/test/runIntegration.ts",
+    "dev": "tsx watch src/startServer.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node dist/startServer.js",
     "typecheck": "tsc --noEmit",
     "migrate": "node-pg-migrate",
-    "migrate:up": "node-pg-migrate up"
+    "migrate:up": "node-pg-migrate up",
+    "worker:outbox": "tsx src/workers/outboxRelay.ts",
+    "worker:events": "tsx src/workers/eventConsumer.ts",
+    "worker:webhooks": "tsx src/workers/webhookDelivery.ts",
+    "worker:recover-queues": "tsx src/workers/recoverQueues.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "bullmq": "^6.7.15",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {

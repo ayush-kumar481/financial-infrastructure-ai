@@ -1,0 +1,10 @@
+process.env.NODE_ENV = "test";
+process.env.API_OPERATOR_TOKEN ??= "test-operator-token-for-integration-suite-0001";
+process.env.API_REVIEWER_TOKEN ??= "test-reviewer-token-for-integration-suite-0001";
+process.env.API_REVIEWER_NAME ??= "integration-reviewer";
+process.env.WEBHOOK_SECRET_ENCRYPTION_KEY ??= "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc=";
+await import("../modules/ledger/ledger.integration.test.js");
+await import("../modules/ledger/idempotency.integration.test.js");
+await import("../workers/outbox.integration.test.js");
+await import("../workers/webhookDelivery.integration.test.js");
+await import("./security.integration.test.js");
